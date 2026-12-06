@@ -24,11 +24,20 @@ function MovieCard({ movie }) {
                     </button>
                     <Link to={`/movie/${movie.imdbID}`} className="block">
                         <div className="aspect-[2/3] overflow-hidden bg-zinc-800">
-                            <img src={movie.Poster !== "N/A"
+                            <img
+                                src={
+                                movie.Poster && movie.Poster !== "N/A"
                                 ? movie.Poster
-                                : "https://placehold.co/300x450/18181b/ffffff?text=No+Poster"}
+                                : "https://placehold.co/300x450/18181b/ffffff?text=No+Poster"
+                                }
                                 alt={movie.Title}
-                                className="h-full w-full object-cover transition duration-500 group-hover:scale-105"/>
+                                onError={(e) => {
+                                e.currentTarget.onerror = null;
+                                e.currentTarget.src =
+                                "https://placehold.co/300x450/18181b/ffffff?text=No+Poster";
+                                }}
+                                className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                            />
 
                         </div>
                         <div className="p-4">
