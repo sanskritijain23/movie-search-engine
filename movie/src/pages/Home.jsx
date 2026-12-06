@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import SearchBar from "../components/SearchBar";
+import MovieGrid from "../components/MovieGrid";
 import { searchMovies  } from "../services/movieApi";
 import { Search } from "lucide-react";
 
@@ -56,14 +57,17 @@ function Home() {
                     </p>
                 )}
                 {!loading && !error && (
-                    <div>
-                        <h2 className="mb-6 text-2xl font-semibold">
-                            Search Results
-                        </h2>
-                        <p className="text-zinc-400">
-                            Found {movies.length} movies
-                        </p>
-                    </div>
+                    <section>
+                        <div className="mb-6">
+                            <h2 className="text-2xl font-semibold">
+                                Search Results
+                            </h2>
+                            <p className="mt-2 text-zinc-400">
+                                Found {movies.length} movies
+                            </p>
+                        </div>
+                        <MovieGrid movies={movies} />
+                    </section>
                 )}
             </div>
         </div>

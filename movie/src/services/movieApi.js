@@ -20,3 +20,18 @@ export const searchMovies = async (query) => {
     throw error;
   }
 };
+
+
+export const getMovieDetails = async (imdbID) => {
+  const response = await fetch(
+    `${BASE_URL}?apikey=${API_KEY}&i=${imdbID}&plot=full`
+  );
+
+  const data = await response.json();
+
+  if (data.Response === "False") {
+    throw new Error(data.Error);
+  }
+
+  return data;
+};
